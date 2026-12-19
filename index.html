@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearCut AI — Official Documentation &amp; Overview</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-sidebar: #ffffff;
+      --bg-header: rgba(255, 255, 255, 0.88);
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-search: #f3f4f6;
+      --border-color: #e5e7eb;
+      --border-subtle: #f1f5f9;
+      --text-main: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --brand: #2563eb;
+      --brand-light: #eff6ff;
+      --brand-border: #bfdbfe;
+      --brand-glow: rgba(37, 99, 235, 0.08);
+      --radius-card: 14px;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+      --shadow-hover: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b0f17;
+      --bg-sidebar: #0b0f17;
+      --bg-header: rgba(11, 15, 23, 0.88);
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --bg-search: #161f30;
+      --border-color: #1f2937;
+      --border-subtle: #161f30;
+      --text-main: #f9fafb;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --brand: #3b82f6;
+      --brand-light: rgba(59, 130, 246, 0.14);
+      --brand-border: rgba(59, 130, 246, 0.35);
+      --brand-glow: rgba(59, 130, 246, 0.1);
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+
+    [data-theme="dark"] * {
+      scrollbar-color: #1f2937 #0b0f17;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .doc-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-header);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-top {
+      max-width: 1440px;
+      margin: 0 auto;
+      height: 58px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .header-brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .header-search {
+      flex: 1;
+      max-width: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-search);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 7px 12px;
+      color: var(--text-muted);
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .header-search:hover { border-color: var(--text-muted); }
+    .header-search-left { display: flex; align-items: center; gap: 8px; }
+
+    .kbd-shortcut {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--text-muted);
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 14px; }
+
+    .repo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .repo-link:hover { color: var(--text-main); }
+
+    .theme-toggle {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover { color: var(--text-main); border-color: var(--text-muted); }
+
+    .header-subnav {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      overflow-x: auto;
+    }
+
+    .play-link { margin-left: auto; display: inline-flex; align-items: center; align-self: center; margin-bottom: 8px; }
+    .play-link img { height: 34px; width: auto; display: block; }
+    .play-float { display: none; }
+    @media (max-width: 960px) {
+      .play-link.play-header { display: none; }
+      .play-link.play-float { display: inline-flex; position: fixed; right: 16px; bottom: 16px; z-index: 60; margin: 0; }
+      .play-link.play-float img { height: 36px; box-shadow: 0 6px 18px rgba(0,0,0,.25); border-radius: 6px; }
+    }
+.subnav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 2px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .subnav-tab:hover { color: var(--text-main); }
+    .subnav-tab.active { color: var(--text-main); font-weight: 600; border-bottom-color: var(--brand); }
+
+    .doc-shell {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex: 1;
+    }
+
+    .doc-sidebar {
+      width: 268px;
+      flex-shrink: 0;
+      border-right: 1px solid var(--border-color);
+      padding: 24px 16px;
+      position: sticky;
+      top: 100px;
+      height: calc(100vh - 100px);
+      overflow-y: auto;
+    }
+
+    .sidebar-group { margin-bottom: 24px; }
+    .sidebar-group-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      padding: 0 10px 8px;
+    }
+
+    .sidebar-link {
+      display: block;
+      padding: 7px 10px;
+      margin-bottom: 2px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .sidebar-link:hover { color: var(--text-main); background: var(--bg-subtle); }
+    .sidebar-link.active { color: var(--brand); background: var(--brand-light); font-weight: 600; }
+
+    .doc-main { flex: 1; min-width: 0; padding: 0 48px 72px; }
+
+    .hero-banner {
+      position: relative;
+      margin: 0 -48px 36px;
+      padding: 40px 48px 32px;
+      border-bottom: 1px solid var(--border-subtle);
+      background-image:
+        radial-gradient(circle at 18% 20%, var(--brand-glow), transparent 55%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+    }
+
+    [data-theme="dark"] .hero-banner {
+      background-image:
+        radial-gradient(circle at 18% 20%, var(--brand-glow), transparent 55%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+    }
+
+    .eyebrow { font-size: 13px; font-weight: 600; color: var(--brand); margin-bottom: 8px; }
+    .hero-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .lead { font-size: 16px; color: var(--text-secondary); max-width: 720px; line-height: 1.65; }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: var(--shadow-card);
+    }
+
+    .cta-btn:hover { border-color: var(--text-muted); box-shadow: var(--shadow-hover); }
+
+    .doc-section { margin-bottom: 44px; scroll-margin-top: 116px; }
+    .doc-page { display: none; }
+    .doc-page.active { display: block; }
+
+    h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--text-main); margin-bottom: 12px; }
+    .section-desc { font-size: 15px; color: var(--text-secondary); margin-bottom: 24px; max-width: 780px; }
+    .section-desc strong { color: var(--text-main); font-weight: 600; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+
+    .feature-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-card);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .feature-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: var(--brand-border); }
+
+    .card-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--brand-light);
+      color: var(--brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 { font-size: 15.5px; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
+    .feature-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+
+    .brand-link { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+
+    .callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--brand-light);
+      border: 1px solid var(--brand-border);
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .callout svg { flex-shrink: 0; color: var(--brand); margin-top: 2px; }
+
+    .step-list, .info-list { list-style: none; display: grid; gap: 12px; margin-top: 14px; }
+
+    .step-item, .info-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .info-list li { display: block; background: var(--bg-subtle); }
+    .info-list li strong, .step-item strong { color: var(--text-main); }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .doc-pager {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 44px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .pager-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      text-decoration: none;
+    }
+
+    .pager-card:hover { border-color: var(--brand); box-shadow: var(--shadow-card); }
+    .pager-card.next { text-align: right; border-color: var(--brand-border); }
+    .pager-label { font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+    .pager-title { font-size: 14.5px; font-weight: 600; color: var(--brand); }
+
+    .doc-footer {
+      border-top: 1px solid var(--border-color);
+      padding: 22px 0 0;
+      margin-top: 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .doc-footer a { color: var(--text-secondary); text-decoration: none; }
+    .doc-footer a:hover { color: var(--brand); }
+
+    .search-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 12vh;
+    }
+
+    .search-modal-backdrop.open { display: flex; }
+
+    .search-modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      box-shadow: var(--shadow-hover);
+      overflow: hidden;
+      margin: 0 16px;
+    }
+
+    .search-modal input {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-bottom: 1px solid var(--border-color);
+      background: transparent;
+      color: var(--text-main);
+      font-size: 15px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .search-results { max-height: 300px; overflow-y: auto; padding: 8px; }
+    .search-result-item { display: block; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: var(--text-main); font-size: 14px; }
+    .search-result-item:hover { background: var(--bg-subtle); }
+    .search-result-sub { font-size: 12px; color: var(--text-muted); }
+
+    @media (max-width: 960px) {
+      .doc-sidebar { display: none; }
+      .doc-main { padding: 0 20px 56px; }
+      .hero-banner { margin: 0 -20px 28px; padding: 32px 20px 24px; }
+      .doc-pager { gap: 10px; margin-top: 28px; padding-top: 20px; }
+      .pager-card { padding: 12px 14px; border-radius: 10px; gap: 2px; }
+      .pager-label { font-size: 10.5px; }
+      .pager-title { font-size: 13px; line-height: 1.35; }
+      .card-grid { grid-template-columns: 1fr; }
+      .header-search { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="doc-header">
+    <div class="header-top">
+      <a class="header-brand" href="#intro">
+        <img src="assets/icon-512.png" alt="ClearCut AI icon" />
+        <span>ClearCut AI</span>
+      </a>
+
+      <button class="header-search" id="openSearch" type="button" aria-label="Search documentation">
+        <span class="header-search-left">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search...</span>
+        </span>
+        <span class="kbd-shortcut">Ctrl K</span>
+      </button>
+
+      <div class="header-actions">
+        <a class="repo-link" href="https://github.com/ayengcoding/ClearCut-AI" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>ayengcoding/ClearCut-AI</span>
+        </a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="header-subnav" aria-label="Primary navigation">
+      <a class="subnav-tab active" href="#intro">Documentation</a>
+      <a class="subnav-tab" href="https://github.com/ayengcoding/ClearCut-AI" target="_blank" rel="noopener">GitHub</a>
+      <a class="subnav-tab" href="#privacy-policy">Privacy Policy</a>
+      <a class="subnav-tab" href="#terms">Terms</a>
+      <a class="subnav-tab" href="https://github.com/ayengcoding/ClearCut-AI/issues" target="_blank" rel="noopener">Support</a>
+      <!-- Replace href="#" with the Play Store listing URL once the app is published. -->
+      <a class="play-link play-header" href="#" title="Google Play link coming soon" aria-disabled="true">
+        <img src="assets/google-play-badge.png" alt="Get it on Google Play" />
+      </a>
+    </nav>
+  </header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" aria-label="Documentation sections">
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Get started</div>
+        <a class="sidebar-link active" href="#intro">Introduction to ClearCut AI</a>
+        <a class="sidebar-link" href="#cutouts">On-Device AI Cut-Outs</a>
+        <a class="sidebar-link" href="#refinement">Edge &amp; Brush Refinement</a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Studio &amp; Privacy</div>
+        <a class="sidebar-link" href="#backgrounds">Backgrounds &amp; Export</a>
+        <a class="sidebar-link" href="#privacy">Offline &amp; Privacy</a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-title">Legal &amp; Support</div>
+        <a class="sidebar-link" href="#privacy-policy">Privacy Policy</a>
+        <a class="sidebar-link" href="#terms">Terms of Use</a>
+        <a class="sidebar-link" href="https://github.com/ayengcoding/ClearCut-AI/issues" target="_blank" rel="noopener">Report an Issue</a>
+      </div>
+    </aside>
+
+    <main class="doc-main">
+      <div class="doc-page active" data-page="intro">
+        <section class="hero-banner" id="intro">
+          <div class="eyebrow">Get started</div>
+          <div class="hero-row">
+            <div>
+              <h1>Introduction to ClearCut AI</h1>
+              <p class="lead">
+                Remove any photo background offline, in seconds. ClearCut AI runs the U&sup2;-Net AI model directly on your Android phone — your photos never leave your device.
+              </p>
+            </div>
+            <a class="cta-btn" href="https://github.com/ayengcoding/ClearCut-AI" target="_blank" rel="noopener">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span>View Repository</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="doc-section">
+          <h2>What is ClearCut AI?</h2>
+          <p class="section-desc">
+            ClearCut AI is an <strong>offline-first background remover</strong> for Android 9+. It uses on-device GPU acceleration with zero internet permission, no account, and no ads.
+          </p>
+          <p class="section-desc">
+            Most background removers upload your photo to a server, store it, and sometimes keep it for training. ClearCut AI works the other way around: the AI model is inside the app, so the cut-out happens on your phone and the photo never travels anywhere. That matters for personal pictures, family photos, documents, and anything you would not want on someone else's computer.
+          </p>
+          <p class="section-desc">
+            It is built for everyday tasks: a product photo for a listing, a profile picture with a new background, a sticker for a chat, or a clean ID-style photo. You pick a picture, tap once, check the edges, and export. The whole flow takes under a minute on most phones.
+          </p>
+          <div class="card-grid">
+            <article class="feature-card">
+              <div class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg></div>
+              <h3>On-Device U&sup2;-Net AI</h3>
+              <p>One tap removes the background using your phone's GPU for speed, with automatic CPU fallback.</p>
+            </article>
+            <article class="feature-card">
+              <div class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+              <h3>Edge &amp; Brush Refinement</h3>
+              <p>Fine-tune edge hardness, keep/remove more, feathering, and use Erase/Restore brushes with pinch-to-zoom.</p>
+            </article>
+            <article class="feature-card">
+              <div class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+              <h3>Backgrounds &amp; Effects</h3>
+              <p>Export transparent PNGs or add solid colors, gradients, your own photo, drop shadows, and sticker outlines.</p>
+            </article>
+            <article class="feature-card">
+              <div class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+              <h3>Offline &amp; Private by Design</h3>
+              <p>No internet permission, no sign-up, and uses the Android Photo Picker so it only sees the photo you choose.</p>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <div class="doc-page" data-page="cutouts">
+        <section class="hero-banner" id="cutouts">
+          <div class="eyebrow">Get started</div>
+          <h1>On-Device AI Cut-Outs</h1>
+          <p class="lead">Fast subject segmentation powered by the U&sup2;-Net model running locally on your phone.</p>
+        </section>
+        <section class="doc-section">
+          <div class="callout">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <div><strong>100% Local Processing:</strong> ClearCut AI does not even request the Android internet permission. Read our <a class="brand-link" href="#privacy-policy">Privacy Policy</a>.</div>
+          </div>
+          <h2>How Cut-Outs Work</h2>
+          <p class="section-desc">
+            The cut-out step is where most of the value is. ClearCut AI uses the U&sup2;-Net model to decide which pixels belong to the main subject and which belong to the background. The result is a mask, a map of how opaque each pixel should be, so hair, fur, and soft edges keep a natural fade instead of a hard, cut-paper outline.
+          </p>
+          <p class="section-desc">
+            The model runs on your phone's GPU when one is available, which makes it fast, and it falls back to the CPU on older devices so it still works. Large photos are processed at a sensible size first, then the mask is scaled back up to the original resolution, so you still export at full quality.
+          </p>
+          <ul class="step-list">
+            <li class="step-item"><span class="step-num">1</span><div><strong>Pick a Photo:</strong> Select any image via the Android Photo Picker.</div></li>
+            <li class="step-item"><span class="step-num">2</span><div><strong>GPU Segmentation:</strong> U&sup2;-Net isolates the subject in seconds with automatic CPU fallback.</div></li>
+            <li class="step-item"><span class="step-num">3</span><div><strong>Compare &amp; Undo:</strong> Use the Before / After slider, undo, redo, or reset anytime.</div></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="doc-page" data-page="refinement">
+        <section class="hero-banner" id="refinement">
+          <div class="eyebrow">Get started</div>
+          <h1>Edge &amp; Brush Refinement</h1>
+          <p class="lead">Dial in crisp edges or fix tricky details manually with precision brushes.</p>
+        </section>
+        <section class="doc-section">
+          <h2>Refinement Tools</h2>
+          <p class="section-desc">
+            No automatic cut-out is perfect every time. A photo with a dark subject on a dark background, or a loose strand of hair, may need a small correction. The refinement tools let you fix those spots yourself, without starting over and without losing the rest of your work.
+          </p>
+          <ul class="info-list">
+            <li><strong>Edge Sliders:</strong> Adjust Edge hardness, Keep more / Remove more, Feather, and stray-bit cleanup.</li>
+            <li><strong>Manual Brushes:</strong> Erase and Restore brushes with pinch-to-zoom for fine hair or object edges.</li>
+            <li><strong>Premium Tools:</strong> Smart brush (targets similar colors) and one-tap Magic wand.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="doc-page" data-page="backgrounds">
+        <section class="hero-banner" id="backgrounds">
+          <div class="eyebrow">Studio &amp; Privacy</div>
+          <h1>Backgrounds &amp; Export</h1>
+          <p class="lead">Save a transparent PNG or compose your subject onto a brand-new background.</p>
+        </section>
+        <section class="doc-section">
+          <h2>Background Options</h2>
+          <p class="section-desc">
+            A clean cut-out is only half the job. The background step lets you place your subject where it fits your purpose: a plain white backdrop for a shop listing, a brand color for social posts, or a soft blurred version of the original photo that keeps the same mood.
+          </p>
+          <ul class="info-list">
+            <li><strong>Transparent &amp; Solid:</strong> Export clean transparent PNGs, solid colors, or adjustable-angle gradients.</li>
+            <li><strong>Subject Transform:</strong> Drag to move and pinch to resize your subject.</li>
+            <li><strong>Premium Effects:</strong> Use your own photo or blurred original as the background, plus soft drop shadows, sticker outlines, and full-resolution export.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="doc-page" data-page="privacy">
+        <section class="hero-banner" id="privacy">
+          <div class="eyebrow">Studio &amp; Privacy</div>
+          <h1>Offline &amp; Privacy</h1>
+          <p class="lead">Your photos never leave your device — ClearCut AI works completely offline.</p>
+        </section>
+        <section class="doc-section">
+          <h2>Private by Design</h2>
+          <p class="section-desc">
+            Privacy is not a setting you have to switch on. It comes from how the app is built. Because the app does not ask for internet access, Android itself blocks it from sending data anywhere. You can check this yourself in the app permissions, where you will see that no network permission is requested.
+          </p>
+          <ul class="info-list">
+            <li><strong>No Internet Permission:</strong> The app cannot upload your photos or send telemetry.</li>
+            <li><strong>Android Photo Picker:</strong> ClearCut AI only sees the specific photo you select.</li>
+            <li><strong>No Account or Ads:</strong> Start editing immediately with zero sign-up.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="doc-page" data-page="privacy-policy">
+        <section class="hero-banner" id="privacy-policy">
+          <div class="eyebrow">Legal &amp; Support</div>
+          <h1>Privacy Policy</h1>
+          <p class="lead">ClearCut AI processes all images locally on your device with zero data collection.</p>
+        </section>
+        <section class="doc-section">
+          <h2>Data Handling</h2>
+          <p class="section-desc">
+            This section explains what ClearCut AI does with your information. In short: your photos stay on your device, the app does not collect personal data, and nothing is sent to us or to any advertiser. The only purchase information is handled by Google Play when you choose to subscribe.
+          </p>
+          <ul class="info-list">
+            <li><strong>Photos:</strong> Processed strictly on-device; never uploaded or shared.</li>
+            <li><strong>Analytics &amp; Ads:</strong> None. ClearCut AI has no internet permission.</li>
+            <li><strong>Subscriptions:</strong> Optional Premium subscriptions are handled by Google Play.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="doc-page" data-page="terms">
+        <section class="hero-banner" id="terms">
+          <div class="eyebrow">Legal &amp; Support</div>
+          <h1>Terms of Use</h1>
+          <p class="lead">Simple, fair terms for using ClearCut AI on Android.</p>
+        </section>
+        <section class="doc-section">
+          <h2>Usage &amp; Support</h2>
+          <p class="section-desc">
+            These terms are short on purpose. ClearCut AI is a tool for editing your own photos, and you are responsible for the images you use, including having the right to edit and share them. If something does not work as described, open an issue on GitHub so it can be fixed in a future update.
+          </p>
+          <ul class="info-list">
+            <li><strong>License:</strong> ClearCut AI is provided for personal and commercial image editing on your Android device.</li>
+            <li><strong>Support:</strong> Have a question or bug report? Open an issue on <a class="brand-link" href="https://github.com/ayengcoding/ClearCut-AI/issues" target="_blank" rel="noopener">GitHub Issues</a>.</li>
+          </ul>
+        </section>
+      </div>
+
+      <nav class="doc-pager" aria-label="Page navigation">
+        <a class="pager-card prev" id="pagerPrev" href="#intro">
+          <span class="pager-label">&larr; Previous</span>
+          <span class="pager-title" id="pagerPrevTitle">Introduction to ClearCut AI</span>
+        </a>
+        <a class="pager-card next" id="pagerNext" href="#cutouts">
+          <span class="pager-label">Next &rarr;</span>
+          <span class="pager-title" id="pagerNextTitle">On-Device AI Cut-Outs</span>
+        </a>
+      </nav>
+
+      <footer class="doc-footer">
+        <span>ClearCut AI &middot; Offline On-Device Background Remover</span>
+        <span><a href="https://github.com/ayengcoding/ClearCut-AI" target="_blank" rel="noopener">github.com/ayengcoding/ClearCut-AI</a></span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="search-modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="Search documentation">
+    <div class="search-modal">
+      <input type="text" id="searchInput" placeholder="Search ClearCut AI docs..." autocomplete="off" />
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const savedTheme = localStorage.getItem('cleancut-theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') root.setAttribute('data-theme', savedTheme);
+
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('cleancut-theme', next);
+      });
+
+      const pages = [
+        { id: 'intro', title: 'Introduction to ClearCut AI', sub: 'Get started' },
+        { id: 'cutouts', title: 'On-Device AI Cut-Outs', sub: 'Get started' },
+        { id: 'refinement', title: 'Edge & Brush Refinement', sub: 'Get started' },
+        { id: 'backgrounds', title: 'Backgrounds & Export', sub: 'Studio & Privacy' },
+        { id: 'privacy', title: 'Offline & Privacy', sub: 'Studio & Privacy' },
+        { id: 'privacy-policy', title: 'Privacy Policy', sub: 'Legal & Support' },
+        { id: 'terms', title: 'Terms of Use', sub: 'Legal & Support' }
+      ];
+
+      function showPage(pageId) {
+        const idx = pages.findIndex(p => p.id === pageId);
+        const activeIdx = idx === -1 ? 0 : idx;
+        const current = pages[activeIdx];
+        document.querySelectorAll('.doc-page').forEach(el => el.classList.toggle('active', el.getAttribute('data-page') === current.id));
+        document.querySelectorAll('.sidebar-link').forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + current.id));
+        const prev = pages[activeIdx > 0 ? activeIdx - 1 : 0];
+        const next = pages[activeIdx < pages.length - 1 ? activeIdx + 1 : pages.length - 1];
+        document.getElementById('pagerPrev').href = '#' + prev.id;
+        document.getElementById('pagerPrevTitle').textContent = prev.title;
+        document.getElementById('pagerNext').href = '#' + next.id;
+        document.getElementById('pagerNextTitle').textContent = next.title;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      window.addEventListener('hashchange', function () {
+        const id = location.hash.replace('#', '');
+        if (id) showPage(id);
+      });
+      showPage(location.hash ? location.hash.replace('#', '') : 'intro');
+
+      const modal = document.getElementById('searchModal');
+      const input = document.getElementById('searchInput');
+      const results = document.getElementById('searchResults');
+
+      function renderResults(q) {
+        const query = q.trim().toLowerCase();
+        const filtered = pages.filter(i => i.title.toLowerCase().includes(query) || i.sub.toLowerCase().includes(query));
+        results.innerHTML = filtered.map(i =>
+          `<a class="search-result-item" href="#${i.id}"><div>${i.title}</div><div class="search-result-sub">${i.sub}</div></a>`
+        ).join('');
+      }
+
+      function openModal() { modal.classList.add('open'); input.value = ''; renderResults(''); input.focus(); }
+      document.getElementById('openSearch').addEventListener('click', openModal);
+      modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('.search-result-item')) modal.classList.remove('open'); });
+      input.addEventListener('input', function () { renderResults(input.value); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openModal(); }
+        else if (e.key === 'Escape') modal.classList.remove('open');
+      });
+    })();
+  </script>
+  <a class="play-link play-float" href="#" title="Google Play link coming soon" aria-disabled="true">
+    <img src="assets/google-play-badge.png" alt="Get it on Google Play" />
+  </a>
+</body>
+</html>

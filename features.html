@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features – ClearCut AI</title>
+<meta name="description" content="Everything ClearCut AI can do.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="index.html"><img src="assets/icon-512.png" alt="">ClearCut AI</a>
+<a class="link" href="index.html">Overview</a><a class="link" href="features.html" aria-current=page>Features</a><a class="link" href="support.html">Help</a><a class="link" href="privacy.html">Privacy</a><a class="link" href="terms.html">Terms</a>
+<input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
+<label for="menu-toggle" class="menu-button" aria-label="Open menu"><span></span><span></span><span></span></label>
+<nav class="mobile-menu" aria-label="Menu"><a href="index.html">Overview</a><a href="features.html" aria-current=page>Features</a><a href="support.html">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="data-safety.html">Data safety</a><a href="licenses.html">Open-source licenses</a><a class="cta" href="https://github.com/ayengcoding/ClearCut-AI/issues">Report a problem</a></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Features</h1>
+<p class="lead">A complete, offline background-removal workflow, from picking a photo to sharing the result.</p>
+
+<h2>Home</h2>
+<ul>
+<li><strong>Remove Background</strong>: the main action. Opens the photo picker and starts the AI.</li>
+<li><strong>Shortcuts</strong>: <em>Cut out</em> (transparent PNG), <em>New background</em> (goes straight to the background editor), <em>Product shot</em> (clean white backdrop) and <em>ID photo</em> (light blue backdrop). Each one runs the same AI removal, then applies its preset.</li>
+<li><strong>Recent projects</strong>: every edit is saved on the device and reopens exactly as you left it, even after restarting the phone. Long-press or tap the trash icon to delete a project.</li>
+<li><strong>AI status</strong>: shows when the on-device model is ready and whether it runs on the GPU or the CPU.</li>
+</ul>
+
+<h2>Photo selection</h2>
+<ul>
+<li>Uses the system Android Photo Picker, so no storage permission is needed.</li>
+<li>Supports JPEG, PNG and WebP (and HEIC/HEIF where the phone supports it).</li>
+<li>Very large photos are scaled down to a safe working size while they open (2048 px by default, adjustable from 1024 to 4096 px), so big camera images don't crash the app.</li>
+<li>Photo rotation from the camera (EXIF) is respected.</li>
+</ul>
+
+<h2>Background removal editor</h2>
+<ul>
+<li>Live processing indicator with stages: loading model, preparing image, detecting subject, building mask, applying transparency.</li>
+<li><strong>Cancel</strong> at any time; <strong>Try again</strong> if something fails.</li>
+<li>Transparent checkerboard preview of the result.</li>
+<li><strong>Before / After</strong> comparison slider.</li>
+<li>Edge controls: <em>Edge hardness</em>, <em>Keep more ↔ Remove more</em> and <em>Feather</em>.</li>
+<li><strong>Clean up stray bits:</strong> removes small leftover spots that aren't connected to the main subject.</li>
+<li><strong>Brush tab:</strong> <em>Erase</em> or <em>Restore</em> with an adjustable brush size and edge hardness. Pinch with two fingers to zoom and pan; one finger paints. The original photo shows faintly under the result.</li>
+<li><strong>Smart brush</strong> (Premium): only affects colors similar to where the stroke starts, with an adjustable color tolerance.</li>
+<li><strong>Magic wand</strong> (Premium): tap to erase or restore the whole connected area of similar color.</li>
+<li>Brush edits are saved with the project and can be undone, redone or cleared.</li>
+<li><strong>Undo, redo and reset.</strong></li>
+<li>Shows the processing time, whether the GPU or CPU was used, and the image resolution.</li>
+</ul>
+
+<h2>Background editor</h2>
+<table>
+<tr><th>Option</th><th>Details</th></tr>
+<tr><td>None</td><td>Keeps the background transparent.</td></tr>
+<tr><td>Color</td><td>15 preset colors plus a custom hue slider.</td></tr>
+<tr><td>Gradient</td><td>8 preset gradients with an adjustable angle.</td></tr>
+<tr><td>Photo (Premium)</td><td>Any photo from your gallery, cropped to fill the frame.</td></tr>
+<tr><td>Blur (Premium)</td><td>Your original photo, blurred, behind the sharp subject, with adjustable strength.</td></tr>
+<tr><td>Effects (Premium)</td><td>Soft drop shadow, and an outline in white, black, yellow, blue or red.</td></tr>
+</table>
+<ul>
+<li>Drag to move the subject and pinch to resize it, or use the <em>Subject size</em> slider (20%–300%).</li>
+<li><em>Center subject</em> and <em>Reset</em> buttons. Every change can be undone.</li>
+</ul>
+
+<h2>Export</h2>
+<ul>
+<li><strong>PNG with transparency</strong> or <strong>JPEG</strong> (adjustable quality). JPEG can't hold transparency, so a transparent background is filled with white and the app tells you so.</li>
+<li>Resolution choices: a long side of 1080 or 720 px for everyone; the original size and 2048 px with Premium.</li>
+<li><strong>Save to gallery</strong> in <code>Pictures/ClearCut AI</code>.</li>
+<li>A confirmation shows the file name, size and resolution. For PNG files the app measures the saved pixels and shows the share that are truly transparent.</li>
+<li><strong>Share</strong> through the Android share menu.</li>
+</ul>
+
+<h2>Premium</h2>
+<p>Premium is an optional subscription sold through Google Play. It unlocks the smart brush and magic wand, full-resolution export, photo and blurred backgrounds, and shadow and outline effects. Everything else stays free. There is no account: the subscription belongs to the Google account you use in the Play Store, and <em>Restore</em> brings it back on a new phone. Prices are shown in the app before you subscribe, and you can cancel anytime in Google Play.</p>
+
+<h2>Settings</h2>
+<ul>
+<li>GPU acceleration on/off (the app falls back to the CPU automatically).</li>
+<li>Maximum working resolution.</li>
+<li>Default export format.</li>
+<li>AI model information, license and a one-tap <strong>integrity check</strong> (SHA-256) of the bundled model.</li>
+<li>Delete all projects.</li>
+</ul>
+
+<h2>Technical details</h2>
+<table>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>AI model</td><td>U²-Net salient object segmentation, FP16 LiteRT conversion (88 MB, bundled)</td></tr>
+<tr><td>Model license</td><td>Apache License 2.0</td></tr>
+<tr><td>Inference runtime</td><td>Google LiteRT (on-device), GPU with CPU fallback</td></tr>
+<tr><td>Speed</td><td>About 1 second per photo on a mid-range phone GPU, about 5 seconds on the CPU</td></tr>
+<tr><td>Android version</td><td>Android 9 (API 28) or newer</td></tr>
+<tr><td>Permissions</td><td>None on Android 10+. On Android 9 only, storage write access to save to the gallery.</td></tr>
+</table>
+
+<h2>Known limitations</h2>
+<ul>
+<li>The model is trained to find the most prominent subject. Photos with several separate subjects or very busy scenes may need edge adjustments.</li>
+<li>Very fine details such as individual hair strands come out softer, because the AI mask is computed at 320×320 and then scaled up smoothly.</li>
+<li>There is no manual erase/restore brush yet.</li>
+</ul>
+
+</div></main>
+<footer><div class="wrap">
+<a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="support.html">Help &amp; support</a><a href="licenses.html">Open-source licenses</a><a href="data-safety.html">Data safety</a>
+<p>ClearCut AI · offline AI background remover for Android · Last updated December 19, 2026</p>
+</div></footer>
+</body>
+</html>
